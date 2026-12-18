@@ -1,1 +1,256 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e272e;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Верхняя панель #stats */
+#stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    max-width: 520px;
+    background-color: #2f3640;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 2px solid #485460;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#start-btn,
+#restart-btn {
+    padding: 8px 16px;
+    background-color: #05c46b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#start-btn:hover:not(:disabled),
+#restart-btn:hover {
+    background-color: #0be881;
+}
+
+#start-btn:active:not(:disabled),
+#restart-btn:active {
+    transform: scale(0.96);
+}
+
+#start-btn:disabled {
+    background-color: #576574;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Игровое поле 10x10 */
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 50px);
+    grid-template-rows: repeat(10, 50px);
+    gap: 2px;
+    background-color: #2f3640;
+    padding: 8px;
+    border-radius: 10px;
+    border: 2px solid #485460;
+    user-select: none;
+}
+
+/* Клетки поля */
+.cell {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    border-radius: 4px;
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.grass {
+    background-color: #2ecc71;
+    cursor: pointer;
+}
+
+.cell.grass:hover {
+    background-color: #55efc4;
+    box-shadow: inset 0 0 0 2px #00b894;
+}
+
+.road {
+    background-color: #d2b48c;
+}
+
+.base {
+    background-color: #e74c3c;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Враг и полоска HP над ним */
+.enemy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    pointer-events: none;
+    transition: filter 0.2s, transform 0.15s;
+}
+
+.hp-bar-bg,
+.hp-bar {
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 40px;
+    height: 6px;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.hp-bar-fill,
+.hp-fill {
+    height: 100%;
+    width: 100%;
+    background-color: #2ed573;
+    transition: width 0.15s ease-out;
+}
+
+/* Панель магазина #shop */
+#shop {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    background-color: #2f3640;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #485460;
+}
+
+.tower-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 110px;
+    padding: 10px 14px;
+    background-color: #3d4652;
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.tower-card:hover {
+    background-color: #4b5563;
+    transform: translateY(-2px);
+}
+
+.tower-emoji {
+    font-size: 24px;
+}
+
+.tower-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tower-price {
+    font-size: 12px;
+    color: #ffd32a;
+}
+
+/* Состояния и эффекты */
+.selected {
+    border-color: #ffd32a;
+    background-color: #4b5563;
+    box-shadow: 0 0 10px rgba(255, 211, 42, 0.5);
+}
+
+.in-range {
+    box-shadow: inset 0 0 0 2px #f1c40f;
+    background-color: rgba(241, 196, 15, 0.45);
+}
+
+.shooting {
+    box-shadow: 0 0 14px 4px #ffdd59;
+    transform: scale(1.08);
+    z-index: 2;
+}
+
+.hit {
+    filter: brightness(2) sepia(1) hue-rotate(-50deg) saturate(5);
+    transform: scale(0.9);
+}
+.slowed {
+    filter: hue-rotate(170deg) saturate(2);
+    background-color: rgba(52, 152, 219, 0.35);
+    border-radius: 4px;
+}
+
+.upgraded,
+.upgrade {
+    box-shadow: inset 0 0 0 3px #ffd32a, 0 0 8px rgba(255, 211, 42, 0.6);
+}
+
+/* Модальное окно */
+#modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: #2f3640;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 2px solid #485460;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 280px;
+}
+
+#modal-title {
+    font-size: 28px;
+}
+
+.hidden {
+    display: none !important;
+}

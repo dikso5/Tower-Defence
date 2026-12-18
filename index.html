@@ -7,6 +7,47 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="game-container">
+        <!-- Верхняя панель статистики -->
+        <header id="stats">
+            <div class="stat-item">💰 Золото: <span id="gold">120</span></div>
+            <div class="stat-item">❤️ Жизни: <span id="lives">10</span></div>
+            <div class="stat-item">🌊 Волна: <span id="wave">0</span></div>
+            <button id="start-btn" type="button">Запустить волну</button>
+        </header>
+
+        <!-- Игровое поле 10x10 (клетки создаются через JS) -->
+        <main id="board"></main>
+
+        <!-- Нижняя панель магазина башен -->
+        <footer id="shop">
+            <button class="tower-card selected" type="button" data-type="basic" data-tower-type="basic">
+                <span class="tower-emoji">🏹</span>
+                <span class="tower-name">Basic</span>
+                <span class="tower-price">50💰</span>
+            </button>
+            <button class="tower-card" type="button" data-type="ice" data-tower-type="ice">
+                <span class="tower-emoji">❄️</span>
+                <span class="tower-name">Ice</span>
+                <span class="tower-price">70💰</span>
+            </button>
+            <button class="tower-card" type="button" data-type="sniper" data-tower-type="sniper">
+                <span class="tower-emoji">🎯</span>
+                <span class="tower-name">Sniper</span>
+                <span class="tower-price">100💰</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Модальное окно победы / поражения -->
+    <div id="modal" class="hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">Игра окончена</h2>
+            <button id="restart-btn" type="button">Начать заново</button>
+        </div>
+    </div>
+
+    <!-- Скрипты строго в указанном порядке -->
     <script src="state.js"></script>
     <script src="enemies.js"></script>
     <script src="towers.js"></script>
