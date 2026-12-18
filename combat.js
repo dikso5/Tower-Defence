@@ -78,7 +78,7 @@ function shootTarget(tower, enemy) {
   updateEnemyHpBar(enemy);
 
   if (tower.slow) {
-    enemy.slowTicks = 3;
+    enemy.slowTicks = 100;
     if (enemy.el) enemy.el.classList.add('slowed');
   }
 
