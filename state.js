@@ -10,13 +10,27 @@ const state = {
 };
 
 function getCell(row, col) {
-//найти div клетки по координатам в #board
+    return document.querySelector(
+        `#board .cell[data-row="${row}"][data-col="${col}"]`
+    );
 }
 
 function updateUI() {
-  //обновить значения в #gold, #lives, #wave
+    const goldEl = document.getElementById('gold');
+    const livesEl = document.getElementById('lives');
+    const waveEl = document.getElementById('wave');
+
+    if (goldEl) goldEl.textContent = Math.floor(state.gold);
+    if (livesEl) livesEl.textContent = state.lives;
+    if (waveEl) waveEl.textContent = state.wave;
 }
 
 function showModal(text) {
-  //state.gameOver = true, записать text в #modal-title и показать #modal
+    state.gameOver = true;
+
+    const modal = document.getElementById('modal');
+    const title = document.getElementById('modal-title');
+
+    if (title) title.textContent = text;
+    if (modal) modal.classList.remove('hidden');
 }
