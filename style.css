@@ -1,216 +1,256 @@
-/* Базовый сброс и центрирование */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  background-color: #1e272e;
-  color: #f5f6fa;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e272e;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
 }
 
 .game-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
 
-/* Верхняя панель статистики */
+/* Верхняя панель #stats */
 #stats {
-  width: 500px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #2f3640;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    max-width: 520px;
+    background-color: #2f3640;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 2px solid #485460;
+    font-size: 16px;
+    font-weight: bold;
 }
 
-#start-btn {
-  background-color: #44bd32;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
+#start-btn,
+#restart-btn {
+    padding: 8px 16px;
+    background-color: #05c46b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
 }
 
-#start-btn:hover {
-  background-color: #4cd137;
+#start-btn:hover:not(:disabled),
+#restart-btn:hover {
+    background-color: #0be881;
+}
+
+#start-btn:active:not(:disabled),
+#restart-btn:active {
+    transform: scale(0.96);
 }
 
 #start-btn:disabled {
-  background-color: #718093;
-  cursor: not-allowed;
+    background-color: #576574;
+    cursor: not-allowed;
+    opacity: 0.7;
 }
 
 /* Игровое поле 10x10 */
 #board {
-  display: grid;
-  grid-template-columns: repeat(10, 50px);
-  grid-template-rows: repeat(10, 50px);
-  border: 3px solid #2f3640;
-  background-color: #2f3640;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    display: grid;
+    grid-template-columns: repeat(10, 50px);
+    grid-template-rows: repeat(10, 50px);
+    gap: 2px;
+    background-color: #2f3640;
+    padding: 8px;
+    border-radius: 10px;
+    border: 2px solid #485460;
+    user-select: none;
 }
 
 /* Клетки поля */
 .cell {
-  width: 50px;
-  height: 50px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  user-select: none;
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    border-radius: 4px;
+    transition: background-color 0.15s, box-shadow 0.15s;
 }
 
 .grass {
-  background-color: #4cd137;
+    background-color: #2ecc71;
+    cursor: pointer;
+}
+
+.cell.grass:hover {
+    background-color: #55efc4;
+    box-shadow: inset 0 0 0 2px #00b894;
 }
 
 .road {
-  background-color: #dcdde1;
+    background-color: #d2b48c;
 }
 
 .base {
-  background-color: #e84118;
+    background-color: #e74c3c;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
 }
 
-/* Нижняя панель магазина */
+/* Враг и полоска HP над ним */
+.enemy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    pointer-events: none;
+    transition: filter 0.2s, transform 0.15s;
+}
+
+.hp-bar-bg,
+.hp-bar {
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 40px;
+    height: 6px;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.hp-bar-fill,
+.hp-fill {
+    height: 100%;
+    width: 100%;
+    background-color: #2ed573;
+    transition: width 0.15s ease-out;
+}
+
+/* Панель магазина #shop */
 #shop {
-  width: 500px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    background-color: #2f3640;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #485460;
 }
 
-.tower-btn {
-  flex: 1;
-  background-color: #2f3640;
-  color: #f5f6fa;
-  border: 2px solid #718093;
-  padding: 10px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
+.tower-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 110px;
+    padding: 10px 14px;
+    background-color: #3d4652;
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
 }
 
-.tower-btn:hover {
-  background-color: #353b48;
-  border-color: #fbc531;
+.tower-card:hover {
+    background-color: #4b5563;
+    transform: translateY(-2px);
 }
 
-/* Полоска здоровья над врагом */
-.hp-bar-bg {
-  position: absolute;
-  top: 4px;
-  left: 5px;
-  width: 40px;
-  height: 5px;
-  background-color: #2f3640;
-  border-radius: 3px;
-  overflow: hidden;
-  z-index: 10;
+.tower-emoji {
+    font-size: 24px;
 }
 
-.hp-bar-fill {
-  height: 100%;
-  width: 100%;
-  background-color: #e84118;
-  transition: width 0.15s ease;
+.tower-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tower-price {
+    font-size: 12px;
+    color: #ffd32a;
 }
 
 /* Состояния и эффекты */
-.cell.grass:hover {
-  background-color: #44bd32;
-  cursor: pointer;
-}
-
 .selected {
-  outline: 3px solid #fbc531;
-  outline-offset: -3px;
-  background-color: #353b48;
+    border-color: #ffd32a;
+    background-color: #4b5563;
+    box-shadow: 0 0 10px rgba(255, 211, 42, 0.5);
 }
 
 .in-range {
-  box-shadow: inset 0 0 0 50px rgba(251, 197, 49, 0.28);
+    box-shadow: inset 0 0 0 2px #f1c40f;
+    background-color: rgba(241, 196, 15, 0.45);
 }
 
 .shooting {
-  transform: scale(1.15);
-  box-shadow: 0 0 12px #fbc531;
-  transition: transform 0.1s ease;
+    box-shadow: 0 0 14px 4px #ffdd59;
+    transform: scale(1.08);
+    z-index: 2;
 }
 
 .hit {
-  filter: brightness(2) sepia(1) hue-rotate(-50deg) saturate(5);
+    filter: brightness(2) sepia(1) hue-rotate(-50deg) saturate(5);
+    transform: scale(0.9);
 }
-
 .slowed {
-  filter: hue-rotate(180deg) brightness(1.2);
-  box-shadow: inset 0 0 8px #00a8ff;
+    filter: hue-rotate(170deg) saturate(2);
+    background-color: rgba(52, 152, 219, 0.35);
+    border-radius: 4px;
 }
 
-.upgraded {
-  border: 2px solid #fbc531;
-  box-shadow: 0 0 8px rgba(251, 197, 49, 0.8);
+.upgraded,
+.upgrade {
+    box-shadow: inset 0 0 0 3px #ffd32a, 0 0 8px rgba(255, 211, 42, 0.6);
 }
 
 /* Модальное окно */
 #modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.75);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
 }
 
 .modal-content {
-  background-color: #2f3640;
-  padding: 30px 40px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+    background-color: #2f3640;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 2px solid #485460;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 280px;
 }
 
-#restart-btn {
-  background-color: #00a8ff;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+#modal-title {
+    font-size: 28px;
 }
 
-#restart-btn:hover {
-  background-color: #0097e6;
-}
-
-/* Класс скрытия элементов (в конце, чтобы перебивать display: flex) */
 .hidden {
-  display: none !important;
+    display: none !important;
 }
