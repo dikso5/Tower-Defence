@@ -1,15 +1,51 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tower Defense</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tower Defense</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <script src="state.js"></script>
-    <script src="enemies.js"></script>
-    <script src="towers.js"></script>
-    <script src="combat.js"></script>
+
+  <div class="game-container">
+    <!-- Верхняя панель статистики -->
+    <header id="stats">
+      <div class="stat-item">Золото: <span id="gold">100</span></div>
+      <div class="stat-item">Жизни: <span id="lives">20</span></div>
+      <div class="stat-item">Волна: <span id="wave">1</span></div>
+      <button id="start-btn">Запустить волну</button>
+    </header>
+
+    <!-- Игровое поле 10x10 (заполняется через JS) -->
+    <main id="board"></main>
+
+    <!-- Нижняя панель магазина -->
+    <footer id="shop">
+      <button class="tower-btn" data-type="basic">
+        Базовая башня (50)
+      </button>
+      <button class="tower-btn" data-type="ice">
+        Ледяная башня (75)
+      </button>
+      <button class="tower-btn" data-type="sniper">
+        Снайперская башня (100)
+      </button>
+    </footer>
+  </div>
+
+  <!-- Модальное окно конца игры -->
+  <div id="modal" class="hidden">
+    <div class="modal-content">
+      <h2 id="modal-title">Игра окончена</h2>
+      <button id="restart-btn">Начать заново</button>
+    </div>
+  </div>
+
+  <!-- Скрипты подключаются строго в заданном порядке -->
+  <script src="state.js"></script>
+  <script src="enemies.js"></script>
+  <script src="towers.js"></script>
+  <script src="combat.js"></script>
 </body>
 </html>
