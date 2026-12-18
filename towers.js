@@ -102,7 +102,7 @@ function initSell(){
         const row=Number(cell.dataset.row)
         const col=Number(cell.dataset.col)
         const TowerIndex=state.towers.findIndex(function(tower){
-            return tower.row===row && towet.col===col
+            return tower.row===row && tower.col===col
         })
         if(TowerIndex===-1){
             return
